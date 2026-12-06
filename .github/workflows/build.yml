@@ -45,7 +45,7 @@ jobs:
           echo "$RUNNER_TEMP/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: 还原签名
-        run: mv keystore.p12.b64 keystore.p12
+        run: base64 -d keystore.p12.b64 > keystore.p12
 
       - name: 还原网页
         run: |
