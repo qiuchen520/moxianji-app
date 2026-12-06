@@ -1,0 +1,70 @@
+name: build-apk
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉代码
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: 还原签名
+        run: |
+          mv keystore.p12.b64 keystore.p12 || true
+
+      - name: 还原网页
+        run: |
+          set -e
+          mkdir -p app/src/main/assets
+          tar -xzf site.tgz -C app/src/main/assets
+          rm -f site.b64 site.tgz
+          ls -la app/src/main/assets | head
+
+      - name: 生成图标
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          declare -A SIZES=( [mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192 )
+          for d in "${!SIZES[@]}"; do
+            n=${SIZES[$d]}
+            r=$((n/4))
+            mkdir -p app/src/main/res/mipmap-$d
+            convert icon-src.jpg -resize ${n}x${n}^ -gravity center -extent ${n}x${n} \
+              \( -size ${n}x${n} xc:none -fill white -draw "roundrectangle 0,0,$((n-1)),$((n-1)),$r,$r" \) \
+              -alpha set -compose DstIn -composite \
+              app/src/main/res/mipmap-$d/ic_launcher.png
+            convert icon-src.jpg -resize ${n}x${n}^ -gravity center -extent ${n}x${n} \
+              \( -size ${n}x${n} xc:none -fill white -draw "circle $((n/2)),$((n/2)) $((n/2)),0" \) \
+              -alpha set -compose DstIn -composite \
+              app/src/main/res/mipmap-$d/ic_launcher_round.png
+          done
+          identify app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: 编译
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: moxianji-apk
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
