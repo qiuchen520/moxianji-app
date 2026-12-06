@@ -18,25 +18,42 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
+      - name: 环境探测
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls -d /usr/local/lib/android/sdk 2>/dev/null || true
+          which sdkmanager || true
+          which gradle || true
 
-      - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      - name: 准备 SDK
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK"
+          export ANDROID_SDK_ROOT="$SDK"
+          echo "sdk.dir=$SDK" > local.properties
+          echo "SDK=$SDK"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" 2>&1 | tail -5
+
+      - name: 准备 Gradle
+        run: |
+          set -e
+          curl -sSLo "$RUNNER_TEMP/g.zip" https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q "$RUNNER_TEMP/g.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: 还原签名
-        run: |
-          mv keystore.p12.b64 keystore.p12 || true
+        run: mv keystore.p12.b64 keystore.p12
 
       - name: 还原网页
         run: |
           set -e
           mkdir -p app/src/main/assets
           tar -xzf site.tgz -C app/src/main/assets
-          rm -f site.b64 site.tgz
-          ls -la app/src/main/assets | head
+          echo "文件数: $(find app/src/main/assets -type f | wc -l)"
+          du -sh app/src/main/assets
 
       - name: 生成图标
         run: |
@@ -47,24 +64,26 @@ jobs:
           for d in "${!SIZES[@]}"; do
             n=${SIZES[$d]}
             r=$((n/4))
-            mkdir -p app/src/main/res/mipmap-$d
+            mkdir -p "app/src/main/res/mipmap-$d"
             convert icon-src.jpg -resize ${n}x${n}^ -gravity center -extent ${n}x${n} \
               \( -size ${n}x${n} xc:none -fill white -draw "roundrectangle 0,0,$((n-1)),$((n-1)),$r,$r" \) \
               -alpha set -compose DstIn -composite \
-              app/src/main/res/mipmap-$d/ic_launcher.png
+              "app/src/main/res/mipmap-$d/ic_launcher.png"
             convert icon-src.jpg -resize ${n}x${n}^ -gravity center -extent ${n}x${n} \
               \( -size ${n}x${n} xc:none -fill white -draw "circle $((n/2)),$((n/2)) $((n/2)),0" \) \
               -alpha set -compose DstIn -composite \
-              app/src/main/res/mipmap-$d/ic_launcher_round.png
+              "app/src/main/res/mipmap-$d/ic_launcher_round.png"
           done
           identify app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
       - name: 编译
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon --stacktrace --info
 
       - name: 上传 APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: moxianji-apk
           path: app/build/outputs/apk/release/*.apk
           retention-days: 30
+          if-no-files-found: warn
