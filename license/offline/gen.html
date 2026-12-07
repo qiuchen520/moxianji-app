@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨线机 · 卡密生成器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f0f16;color:#e8e8f0;padding:18px;font-size:14px;max-width:760px;margin:0 auto}
+h1{font-size:17px;margin-bottom:4px;letter-spacing:.08em}
+.sub{color:#6b6b80;font-size:12px;margin-bottom:16px}
+.card{background:#171722;border:1px solid #262636;border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:#8a8aa0;margin-bottom:5px}
+input,select,textarea{width:100%;font-family:inherit;font-size:14px;border-radius:8px;border:1px solid #2a2a3c;background:#1e1e2b;color:#e8e8f0;padding:10px;outline:none}
+input:focus,textarea:focus{border-color:#3f6fff}
+.row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:110px}
+button{font-family:inherit;font-size:14px;font-weight:600;border:none;border-radius:8px;padding:11px 18px;background:#2f6df6;color:#fff;cursor:pointer}
+button:active{opacity:.85}
+button.ghost{background:#262636}
+button.full{width:100%}
+#out{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.9;min-height:80px;word-break:break-all;color:#9fdca0}
+.hint{color:#6b6b80;font-size:12px;margin-top:8px;line-height:1.6}
+.warn{color:#f0a070}
+#vres{margin-top:8px;font-size:13px}
+.ok{color:#5ddc86}.bad{color:#f07070}
+</style>
+</head>
+<body>
+
+<h1>墨线机 · 卡密生成器</h1>
+<div class="sub">离线生成，不联网。密钥留在这台设备上，别外传。</div>
+
+<div class="card">
+  <label>签名密钥（改了以后所有旧卡作废）</label>
+  <input id="secret" value="N7ZiUNqeV0ySDE7ip3nEp7A0mXelnL8t" spellcheck="false">
+</div>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>有效天数（0 = 永久）</label>
+      <input id="days" type="number" value="30" min="0">
+    </div>
+    <div>
+      <label>生成数量</label>
+      <input id="count" type="number" value="10" min="1" max="500">
+    </div>
+    <div>
+      <label>备注（只记录在列表头）</label>
+      <input id="memo" placeholder="如：首期">
+    </div>
+  </div>
+  <button class="full" onclick="gen()">生成</button>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <label style="margin:0">卡密</label>
+    <button class="ghost" style="padding:6px 12px;font-size:12px" onclick="copyAll()">复制全部</button>
+  </div>
+  <div id="out" class="hint">还没有生成</div>
+</div>
+
+<div class="card">
+  <label>验证一条卡密</label>
+  <input id="vkey" placeholder="MX-30-XXXXXXXX-XXXXXXXX" spellcheck="false" oninput="checkOne()">
+  <div id="vres" class="hint">粘贴一条卡密，立刻验真假</div>
+</div>
+
+<div class="hint">
+  卡密格式：<code>MX-天数-随机码-签名</code><br>
+  签名是前两段的 HMAC-SHA256 前 8 位，密钥不对或者内容被改过，签名就对不上。
+</div>
+
+<script src="core.js"></script>
+<script>
+var ALPHA = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+var last = [];
+
+function rnd8() {
+  var s = '';
+  for (var i = 0; i < 8; i++) s += ALPHA[Math.floor(Math.random() * ALPHA.length)];
+  return s;
+}
+function sign(secret, days, rand) {
+  return MX_SHA.hmac(secret, days + '-' + rand).slice(0, 8).toUpperCase();
+}
+function make(secret, days) {
+  var r = rnd8();
+  return 'MX-' + days + '-' + r + '-' + sign(secret, days, r);
+}
+function parse(key) {
+  var m = String(key || '').trim().toUpperCase().split('-');
+  if (m.length !== 4 || m[0] !== 'MX') return { ok: false, err: '格式不对' };
+  var days = parseInt(m[1], 10);
+  if (!(days >= 0)) return { ok: false, err: '天数解析失败' };
+  return { ok: true, days: days, rand: m[2], sig: m[3] };
+}
+function verify(secret, key) {
+  var p = parse(key);
+  if (!p.ok) return p;
+  var want = sign(secret, p.days, p.rand);
+  if (want !== p.sig) return { ok: false, err: '签名不匹配' };
+  return { ok: true, days: p.days };
+}
+
+function gen() {
+  var secret = document.getElementById('secret').value.trim();
+  var days = parseInt(document.getElementById('days').value, 10) || 0;
+  var n = Math.min(parseInt(document.getElementById('count').value, 10) || 1, 500);
+  var memo = document.getElementById('memo').value.trim();
+  if (!secret) return alert('密钥不能为空');
+  last = [];
+  for (var i = 0; i < n; i++) last.push(make(secret, days));
+  var head = (memo ? '【' + memo + '】' : '') + ' 生成 ' + n + ' 条，' + (days === 0 ? '永久' : days + ' 天') + '\n\n';
+  document.getElementById('out').textContent = head + last.join('\n');
+}
+
+function copyAll() {
+  if (!last.length) return alert('先点生成');
+  var t = last.join('\n');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(function () { alert('已复制 ' + last.length + ' 条'); },
+      function () { fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t) {
+  var ta = document.createElement('textarea');
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); alert('已复制'); } catch (e) { alert('复制失败，手动选中'); }
+  document.body.removeChild(ta);
+}
+
+function checkOne() {
+  var secret = document.getElementById('secret').value.trim();
+  var k = document.getElementById('vkey').value.trim();
+  var el = document.getElementById('vres');
+  if (!k) { el.className = 'hint'; el.textContent = '粘贴一条卡密，立刻验真假'; return; }
+  var r = verify(secret, k);
+  if (!r.ok) { el.className = 'bad'; el.textContent = '✗ ' + r.err; return; }
+  el.className = 'ok';
+  if (r.days === 0) el.textContent = '✓ 有效 · 永久';
+  else {
+    var d = new Date(Date.now() + r.days * 86400000);
+    el.textContent = '✓ 有效 · ' + r.days + ' 天 · 激活后到期 ' + d.toLocaleDateString();
+  }
+}
+</script>
+</body>
+</html>
