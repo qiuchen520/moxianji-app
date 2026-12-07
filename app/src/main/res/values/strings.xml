@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">墨线机</string>
+    <string name="accessibility_desc">开启后，墨线机可以读取屏幕内容、点击和滑动，用于执行你下达的手机操作指令。敏感页面会自动请求你确认。</string>
 </resources>

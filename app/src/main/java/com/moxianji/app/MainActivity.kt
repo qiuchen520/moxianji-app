@@ -1,17 +1,10 @@
 package com.moxianji.app
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.provider.Settings
 import android.view.ViewGroup
-import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -19,24 +12,23 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.FrameLayout
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var webView: WebView
+    lateinit var webView: WebView
+        private set
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    val bridge: MoxianjiBridge by lazy { MoxianjiBridge(this) }
 
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
 
         webView = WebView(this)
         webView.setBackgroundColor(0xFF0D0D14.toInt())
@@ -79,9 +71,7 @@ class MainActivity : AppCompatActivity() {
                 return try {
                     startActivity(Intent(Intent.ACTION_VIEW, url))
                     true
-                } catch (e: Exception) {
-                    true
-                }
+                } catch (e: Exception) { true }
             }
         }
 
@@ -103,7 +93,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        webView.addJavascriptInterface(MoxianjiBridge(this), "墨线机")
+        webView.setDownloadListener { url, _, _, mime, _ ->
+            try { bridge.installApk(url) } catch (e: Exception) { }
+        }
+
+        webView.addJavascriptInterface(bridge, "墨线机")
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
@@ -111,8 +105,7 @@ class MainActivity : AppCompatActivity() {
             val kb = (ime - sys).coerceAtLeast(0)
             webView.evaluateJavascript(
                 "window.__moxianjiNativeKbViewH=$kb;" +
-                        "document.documentElement.style.setProperty('--kb-offset','${kb}px');",
-                null
+                        "document.documentElement.style.setProperty('--kb-offset','${kb}px');", null
             )
             insets
         }
@@ -122,8 +115,7 @@ class MainActivity : AppCompatActivity() {
                 webView.evaluateJavascript(
                     "(function(){try{return !!(window.__moxianjiAndroidBack&&window.__moxianjiAndroidBack())}catch(e){return false}})()"
                 ) { r ->
-                    val handled = (r == "true")
-                    if (handled) return@evaluateJavascript
+                    if (r == "true") return@evaluateJavascript
                     if (webView.canGoBack()) webView.goBack() else {
                         isEnabled = false
                         onBackPressedDispatcher.onBackPressed()
@@ -141,9 +133,7 @@ class MainActivity : AppCompatActivity() {
                 WebChromeClient.FileChooserParams.parseResult(resultCode, data)
             )
             filePathCallback = null
-        } else {
-            super.onActivityResult(requestCode, resultCode, data)
-        }
+        } else super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onPause() { super.onPause(); webView.onPause() }
@@ -151,33 +141,4 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() { webView.destroy(); super.onDestroy() }
 
     companion object { private const val REQ_FILE = 1001 }
-}
-
-class MoxianjiBridge(private val ctx: Context) {
-
-    @JavascriptInterface
-    fun getDeviceId(): String = try {
-        Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID) ?: ""
-    } catch (e: Exception) { "" }
-
-    @JavascriptInterface
-    fun getVersionName(): String = BuildConfig.VERSION_NAME
-
-    @JavascriptInterface
-    fun getPlatform(): String = "android"
-
-    @JavascriptInterface
-    fun toast(msg: String) {
-        Handler(Looper.getMainLooper()).post {
-            Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    @JavascriptInterface
-    fun vibrate(ms: Int) {
-        try {
-            val v = ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            v.vibrate(VibrationEffect.createOneShot(ms.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
-        } catch (e: Exception) {}
-    }
 }
