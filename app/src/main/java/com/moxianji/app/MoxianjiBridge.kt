@@ -62,7 +62,7 @@ class MoxianjiBridge(private val act: MainActivity) {
         } catch (e: Exception) {}
     }
 
-    private fun toast(msg: String) = ui.post {
+    private fun showToast(msg: String) = ui.post {
         try { Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show() } catch (e: Exception) {}
     }
 
@@ -84,7 +84,7 @@ class MoxianjiBridge(private val act: MainActivity) {
     fun getPlatform(): String = "android"
 
     @JavascriptInterface
-    fun toast(msg: String) { toast(msg) }
+    fun toast(msg: String) { showToast(msg) }
 
     @JavascriptInterface
     fun vibrate(ms: Int) {
@@ -98,7 +98,7 @@ class MoxianjiBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun selectIcon(idx: Int) {
         // 图标切换依赖多套 mipmap，当前版本保持统一图标
-        toast("图标已固定，暂不支持切换")
+        showToast("图标已固定，暂不支持切换")
     }
 
     /* ---------- 光线 ---------- */
@@ -308,16 +308,16 @@ class MoxianjiBridge(private val act: MainActivity) {
                     val uri = ctx.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                     if (uri != null) {
                         ctx.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
-                        toast("已保存到 下载/$filename")
+                        showToast("已保存到 下载/$filename")
                         return@execute
                     }
                 }
                 val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                 if (!dir.exists()) dir.mkdirs()
                 FileOutputStream(File(dir, filename)).use { it.write(bytes) }
-                toast("已保存到 下载/$filename")
+                showToast("已保存到 下载/$filename")
             } catch (e: Exception) {
-                toast("保存失败：" + (e.message ?: ""))
+                showToast("保存失败：" + (e.message ?: ""))
             }
         }
     }
@@ -334,11 +334,11 @@ class MoxianjiBridge(private val act: MainActivity) {
             req.setTitle("墨线机更新包")
             req.setDestinationInExternalFilesDir(ctx, Environment.DIRECTORY_DOWNLOADS, "moxianji-update.apk")
             dm.enqueue(req)
-            toast("开始下载更新包，完成后会提示安装")
+            showToast("开始下载更新包，完成后会提示安装")
         } catch (e: Exception) {
             try {
                 ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (e2: Exception) { toast("下载失败") }
+            } catch (e2: Exception) { showToast("下载失败") }
         }
     }
 
@@ -405,7 +405,7 @@ class MoxianjiBridge(private val act: MainActivity) {
     }
 
     @JavascriptInterface
-    fun agentOverlay() { toast("悬浮提示已内置") }
+    fun agentOverlay() { showToast("悬浮提示已内置") }
 
     @JavascriptInterface
     fun agentOverlayHide() {}
