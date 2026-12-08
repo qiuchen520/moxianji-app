@@ -1,71 +1,65 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>
-:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+:root{--bg:#f4f6fd;--card:#ffffff;--ink:#20232e;--sub:#717a8f;--line:#e6eaf5;
+ --a:#5b6ee8;--b:#ff8fa3;--c:#3fc4a4;--d:#f6a93b}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
-  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
-.bg1{position:absolute;top:0;left:0;width:540px;height:1920px;
-  background:linear-gradient(180deg,rgba(240,192,106,.12),transparent 70%)}
-.bg2{position:absolute;top:0;right:0;width:540px;height:1920px;
-  background:linear-gradient(180deg,rgba(110,140,255,.12),transparent 70%)}
-.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 90px}
-.kicker{font-size:26px;letter-spacing:.42em;color:var(--dim)}
-.h1{margin-top:34px;font-size:96px;font-weight:800;line-height:1.22}
-.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.cards{margin-top:86px;display:flex;gap:32px;flex:1}
-.card{flex:1;border-radius:28px;border:1px solid var(--line);padding:46px 38px;
-  background:rgba(255,255,255,.028);display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-.card .era{font-size:25px;letter-spacing:.3em;color:var(--dim)}
-.card .nm{margin-top:20px;font-size:74px;font-weight:800;letter-spacing:.04em}
-.card .id{margin-top:8px;font-size:27px;color:#a9a9bd}
-.card .ln{margin-top:34px;height:1px;background:var(--line)}
-.card ul{margin-top:30px;list-style:none;display:flex;flex-direction:column;gap:22px}
-.card li{font-size:29px;line-height:1.6;color:#c8c8d8;padding-left:26px;position:relative}
-.card li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:3px;background:var(--gold)}
-.card.b li::before{background:#7f9bff}
-.quote{margin-top:34px;font-size:27px;line-height:1.75;color:#8f8fa4;font-style:italic}
-.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:40px;
-  display:flex;align-items:center;justify-content:space-between}
-.foot .t{font-size:34px;color:#d5d5e2}
-.foot .t b{color:var(--gold)}
-.foot .r{font-size:26px;color:var(--dim);letter-spacing:.14em}
-</style></head><body>
-<div class="bg1"></div><div class="bg2"></div>
-<div class="wrap">
-  <div class="kicker">两个世界 · 一本世界书切换</div>
-  <div class="h1">今晚你想<br><em>去哪个时代</em></div>
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;
+ font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
+.blob{position:absolute;border-radius:50%}
+.b1{width:900px;height:900px;top:-400px;left:-300px;background:radial-gradient(circle,rgba(246,169,59,.18),transparent 66%)}
+.b2{width:860px;height:860px;bottom:-420px;right:-320px;background:radial-gradient(circle,rgba(91,110,232,.18),transparent 66%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:96px 82px 74px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:25px;letter-spacing:.34em;color:var(--sub)}
+.dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--a),var(--b))}
+.h1{margin-top:34px;font-size:92px;font-weight:800;line-height:1.24}
+.h1 em{font-style:normal;background:linear-gradient(120deg,var(--a),var(--b));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:26px;font-size:33px;color:#5b6379;line-height:1.7}
 
-  <div class="cards">
-    <div class="card a">
-      <div class="era">景和年间</div>
-      <div class="nm">沈砚舟</div>
-      <div class="id">二十四岁 · 苏州沈氏次子</div>
-      <div class="ln"></div>
-      <ul>
-        <li>庆云书院学子，剑名听澜</li>
-        <li>左肺有旧伤，阴天会咳</li>
-        <li>话少，但记得你怕冷</li>
-      </ul>
-      <div class="quote">“灯别熄，我还没写完。”</div>
-    </div>
-    <div class="card b">
-      <div class="era">江州理工</div>
-      <div class="nm">江野</div>
-      <div class="id">二十一岁 · 计算机大三</div>
-      <div class="ln"></div>
-      <ul>
-        <li>知行苑六栋 407，床帘常年拉着</li>
-        <li>白天断电，凌晨两点才是主场</li>
-        <li>会在你睡着后发一句“在吗”</li>
-      </ul>
-      <div class="quote">“食堂三楼，我给你带了粥。”</div>
+.panel{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:38px;
+ padding:38px 36px;box-shadow:0 18px 48px rgba(46,56,110,.11)}
+.prow{display:flex;align-items:center;gap:22px;padding:20px 0;border-bottom:1px solid #f0f3fa}
+.prow:last-child{border-bottom:0}
+.plab{width:120px;flex:0 0 auto;font-size:26px;color:var(--sub)}
+.pval{flex:1;font-size:29px;color:#2b2f3c;background:#f6f8fd;border:1px solid var(--line);
+ border-radius:16px;padding:16px 22px}
+.ptitle{display:flex;align-items:center;gap:20px;padding-bottom:26px;border-bottom:1px solid #f0f3fa}
+.bigav{width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,var(--a),var(--b))}
+.ptitle b{font-size:32px}
+.ptitle span{display:block;font-size:24px;color:var(--sub);margin-top:6px}
+.tags{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.tag{font-size:24px;padding:12px 24px;border-radius:999px;background:#eef1ff;color:var(--a)}
+.tag.p{background:#fff0f3;color:#e8617a}
+.tag.g{background:#e9f7f3;color:#1fa382}
+.sp{flex:1}
+.strip{margin-top:30px;border-radius:26px;padding:34px 40px;background:linear-gradient(120deg,#eef1ff,#fff0f3);
+ border:1px solid #e2e7fb;display:flex;align-items:center;justify-content:space-between}
+.strip .l{font-size:36px;font-weight:800}
+.strip .r{font-size:25px;color:var(--sub)}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+  <div class="kicker"><div class="dot"></div>不是只有两个角色</div>
+  <div class="h1">不用挑我们编的<br><em>你自己捏一个</em></div>
+  <div class="sub">名字、头像、性格、说话方式，全是你写的。<br>她只认你这一个设定。</div>
+
+  <div class="panel">
+    <div class="ptitle"><div class="bigav"></div>
+      <div><b>新建角色</b><span>填完就能开聊</span></div></div>
+    <div class="prow"><div class="plab">名字</div><div class="pval">苏念</div></div>
+    <div class="prow"><div class="plab">身份</div><div class="pval">同校研究生 · 画室常驻</div></div>
+    <div class="prow"><div class="plab">性格</div><div class="pval">话不多，记性极好，嘴硬</div></div>
+    <div class="prow"><div class="plab">说话方式</div><div class="pval">短句，几乎不用感叹号</div></div>
+    <div class="tags">
+      <div class="tag">世界观自定</div><div class="tag p">开场白自写</div>
+      <div class="tag g">绑定专属世界观</div><div class="tag">随时改</div>
     </div>
   </div>
 
-  <div class="foot">
-    <div class="t">换一本世界书，她<b>连口音都跟着换</b></div>
-    <div class="r">免费领今日卡</div>
+  <div class="sp"></div>
+  <div class="strip">
+    <div class="l">捏好，直接聊</div>
+    <div class="r">免费体验卡 · 每天更新</div>
   </div>
 </div>
 </body></html>

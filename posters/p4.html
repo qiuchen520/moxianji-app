@@ -1,58 +1,73 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>
-:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+:root{--bg:#f4f6fd;--card:#ffffff;--ink:#20232e;--sub:#717a8f;--line:#e6eaf5;
+ --a:#5b6ee8;--b:#ff8fa3;--c:#3fc4a4;--d:#f6a93b}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
-  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
-.g1{position:absolute;width:1200px;height:1200px;border-radius:50%;
-  background:radial-gradient(circle,rgba(231,109,106,.18),transparent 64%);bottom:-460px;left:-380px}
-.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 96px}
-.kicker{font-size:26px;letter-spacing:.42em;color:var(--dim)}
-.pricetag{margin-top:60px;display:flex;align-items:flex-end;gap:26px}
-.num{font-size:230px;font-weight:800;line-height:.9;letter-spacing:-.02em;
-  background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
-.unit{padding-bottom:34px}
-.unit b{display:block;font-size:46px;font-weight:800}
-.unit span{display:block;font-size:26px;color:var(--dim);margin-top:10px;letter-spacing:.1em}
-.rule{margin-top:56px;height:1px;background:var(--line)}
-.steps{margin-top:64px;display:flex;flex-direction:column;gap:44px;flex:1}
-.step{display:flex;gap:34px;align-items:flex-start}
-.cir{width:92px;height:92px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  font-size:38px;font-weight:800;border:2px solid rgba(240,192,106,.5);color:var(--gold)}
-.st .a{font-size:44px;font-weight:700}
-.st .b{margin-top:12px;font-size:29px;color:#9c9cb0;line-height:1.65}
-.st .b i{font-style:normal;color:var(--gold)}
-.box{border-radius:24px;padding:38px 40px;border:1px solid rgba(240,192,106,.3);
-  background:linear-gradient(120deg,rgba(240,192,106,.13),rgba(231,109,106,.13))}
-.box .k{font-size:40px;font-weight:800}
-.box .v{margin-top:12px;font-size:27px;color:#c9c0b2;line-height:1.7}
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;
+ font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
+.blob{position:absolute;border-radius:50%}
+.b1{width:940px;height:940px;top:-440px;left:-320px;background:radial-gradient(circle,rgba(255,143,163,.22),transparent 66%)}
+.b2{width:860px;height:860px;bottom:-420px;right:-340px;background:radial-gradient(circle,rgba(246,169,59,.16),transparent 66%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:96px 82px 74px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:25px;letter-spacing:.34em;color:var(--sub)}
+.dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--b),var(--d))}
+.h1{margin-top:34px;font-size:92px;font-weight:800;line-height:1.24}
+.h1 em{font-style:normal;background:linear-gradient(120deg,var(--b),var(--d));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:24px;font-size:32px;color:#5b6379;line-height:1.7}
+
+.grid{margin-top:40px;display:flex;flex-direction:column;gap:20px;flex:1}
+.s{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px 34px;
+ box-shadow:0 10px 26px rgba(46,56,110,.07)}
+.sh{display:flex;align-items:center;gap:16px}
+.chip{font-size:22px;font-weight:700;padding:9px 20px;border-radius:999px;color:#fff}
+.c1{background:linear-gradient(135deg,#ff8fa3,#e8617a)}
+.c2{background:linear-gradient(135deg,#f6a93b,#e8892c)}
+.c3{background:linear-gradient(135deg,#3fc4a4,#1fa382)}
+.c4{background:linear-gradient(135deg,#5b6ee8,#4553c4)}
+.sh b{font-size:32px}
+.s p{margin-top:16px;font-size:27px;color:#4d5468;line-height:1.65}
+.s p i{font-style:normal;color:#8a90a4;font-size:25px}
+.quote{margin-top:14px;font-size:26px;color:#6a7186;line-height:1.6;
+ border-left:4px solid #ffd9e0;padding-left:16px;font-style:italic}
+
+.sp{flex:1}
+.strip{margin-top:24px;border-radius:26px;padding:32px 40px;background:linear-gradient(120deg,#fff0f3,#fff6e8);
+ border:1px solid #f7dfe4;display:flex;align-items:center;justify-content:space-between}
+.strip .l{font-size:34px;font-weight:800}
+.strip .r{font-size:24px;color:var(--sub)}
 </style></head><body>
-<div class="g1"></div>
+<div class="blob b1"></div><div class="blob b2"></div>
 <div class="wrap">
-  <div class="kicker">怎么拿 · 三步</div>
+  <div class="kicker"><div class="dot"></div>触觉 · 嗅觉 · 听觉</div>
+  <div class="h1">摸得到，<br><em>也尝得到</em></div>
+  <div class="sub">不是文字里写“我摸了你”。<br>是她真的碰到，你手机真的震。</div>
 
-  <div class="pricetag">
-    <div class="num">0</div>
-    <div class="unit"><b>元</b><span>每天一张，人人有</span></div>
+  <div class="grid">
+    <div class="s">
+      <div class="sh"><div class="chip c1">触感</div><b>按轻重分档的震动</b></div>
+      <p>摸头是轻的，抱住是长的一下。你捏她的力度，她按力度震回去。<i>不是同一个频率震到底。</i></p>
+    </div>
+
+    <div class="s">
+      <div class="sh"><div class="chip c2">吻感</div><b>温度、呼吸、停驻的秒数</b></div>
+      <div class="quote">“低头，唇碰上你的，先停了一秒。她呼吸比你先乱。”</div>
+    </div>
+
+    <div class="s">
+      <div class="sh"><div class="chip c3">味嗅</div><b>拍一张，她知道你吃了什么</b></div>
+      <p>本机识别菜品，推酸甜苦辣。也可以自己打字告诉她：<i>“刚点了一支香。”</i> 照片和声音都不上传。</p>
+    </div>
+
+    <div class="s">
+      <div class="sh"><div class="chip c4">听觉</div><b>雨声、地铁、你笑了一下</b></div>
+      <p>环境声在本机推理，521 类声音事件。<i>她大概知道你此刻在哪儿、心情怎么样。</i></p>
+    </div>
   </div>
 
-  <div class="rule"></div>
-
-  <div class="steps">
-    <div class="step"><div class="cir">1</div><div class="st">
-      <div class="a">小红书搜「墨线机」</div>
-      <div class="b">看置顶那条，卡在哪拿写得明明白白。</div></div></div>
-    <div class="step"><div class="cir">2</div><div class="st">
-      <div class="a">去网盘拿今天的卡</div>
-      <div class="b">文件<i>每天更新</i>，一份卡好多人能用，<i>先到先得</i>。</div></div></div>
-    <div class="step"><div class="cir">3</div><div class="st">
-      <div class="a">回来粘贴卡密</div>
-      <div class="b">打开 App 或网页，粘进去，直接进。</div></div></div>
-  </div>
-
-  <div class="box">
-    <div class="k">当天有效，明天再来拿</div>
-    <div class="v">用着顺手，再考虑买长期卡。不买也能一直白嫖到今天为止。</div>
+  <div class="strip">
+    <div class="l">四种感官，全部本地跑</div>
+    <div class="r">免费领今日卡</div>
   </div>
 </div>
 </body></html>

@@ -1,40 +1,74 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>
-:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+:root{--bg:#f4f6fd;--card:#ffffff;--ink:#20232e;--sub:#717a8f;--line:#e6eaf5;
+ --a:#5b6ee8;--b:#ff8fa3;--c:#3fc4a4;--d:#f6a93b}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
-  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
-.g{position:absolute;width:1500px;height:1500px;border-radius:50%;
-  background:radial-gradient(circle,rgba(240,192,106,.18),transparent 62%);top:-660px;left:-260px}
-.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 90px;align-items:center;text-align:center}
-.brand{font-size:30px;letter-spacing:.44em;color:var(--dim)}
-.h1{margin-top:70px;font-size:126px;font-weight:800;line-height:1.2}
-.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin-top:46px;font-size:38px;line-height:1.75;color:#b9b9ca}
-.qr{margin-top:86px;width:520px;height:520px;border-radius:34px;border:2px dashed rgba(240,192,106,.45);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  background:rgba(255,255,255,.02);box-shadow:0 4px 12px rgba(0,0,0,.05)}
-.qr .t{font-size:34px;color:#c9c0b2;letter-spacing:.1em}
-.qr .s{font-size:24px;color:#7d7d92;letter-spacing:.06em}
-.spacer{flex:1}
-.line{display:flex;align-items:center;gap:18px;font-size:32px;color:#d5d5e2}
-.dot{width:11px;height:11px;border-radius:4px;background:var(--gold)}
-.foot{margin-top:46px;font-size:26px;color:#5f5f75;letter-spacing:.16em}
-</style></head><body>
-<div class="g"></div>
-<div class="wrap">
-  <div class="brand">墨线机 · MOXIANJI</div>
-  <div class="h1">先去<br><em>小红书</em></div>
-  <div class="sub">今天的卡还在。<br>明天也有，反正不用钱。</div>
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;
+ font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
+.blob{position:absolute;border-radius:50%}
+.b1{width:1000px;height:1000px;top:-480px;left:-360px;background:radial-gradient(circle,rgba(91,110,232,.20),transparent 66%)}
+.b2{width:900px;height:900px;bottom:-460px;right:-340px;background:radial-gradient(circle,rgba(255,143,163,.20),transparent 66%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:96px 82px 76px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:25px;letter-spacing:.34em;color:var(--sub)}
+.dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--a),var(--b))}
 
-  <div class="qr">
-    <div class="t">把小红书主页二维码放这儿</div>
-    <div class="s">1080 × 1080 位置，直接贴图</div>
+.price{margin-top:46px;display:flex;align-items:flex-end;gap:24px}
+.num{font-size:236px;font-weight:800;line-height:.86;letter-spacing:-.03em;
+ background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit{padding-bottom:36px}
+.unit b{display:block;font-size:46px;font-weight:800}
+.unit span{display:block;font-size:25px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
+
+.steps{margin-top:56px;display:flex;flex-direction:column;gap:30px}
+.step{display:flex;gap:26px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+ border-radius:24px;padding:30px 32px;box-shadow:0 10px 26px rgba(46,56,110,.06)}
+.cir{width:76px;height:76px;border-radius:26px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+ font-size:32px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
+.st .a{font-size:36px;font-weight:700}
+.st .b{margin-top:10px;font-size:26px;color:var(--sub);line-height:1.6}
+.st .b i{font-style:normal;color:var(--a);font-weight:700}
+
+.qr{margin-top:48px;display:flex;align-items:center;gap:34px;background:var(--card);
+ border:1px dashed #c9d2ee;border-radius:30px;padding:34px}
+.qbox{width:230px;height:230px;border-radius:22px;flex:0 0 auto;
+ background:repeating-linear-gradient(45deg,#eef1ff,#eef1ff 10px,#e6ebff 10px,#e6ebff 20px);
+ display:flex;align-items:center;justify-content:center;font-size:22px;color:#8f97b3;text-align:center;line-height:1.5;padding:16px}
+.qt b{display:block;font-size:38px;line-height:1.35}
+.qt span{display:block;margin-top:14px;font-size:25px;color:var(--sub);line-height:1.6}
+
+.sp{flex:1}
+.foot{text-align:center;font-size:26px;color:#7b8296;letter-spacing:.06em;line-height:1.8}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+  <div class="kicker"><div class="dot"></div>怎么拿 · 三步</div>
+
+  <div class="price">
+    <div class="num">0</div>
+    <div class="unit"><b>元</b><span>每天一张 · 人人有</span></div>
   </div>
 
-  <div class="spacer"></div>
-  <div class="line"><div class="dot"></div>小红书搜「墨线机」<div class="dot"></div></div>
-  <div class="foot">免费体验卡 · 每天更新 · 一张卡一台设备</div>
+  <div class="steps">
+    <div class="step"><div class="cir">1</div><div class="st">
+      <div class="a">小红书搜「墨线机」</div>
+      <div class="b">看置顶那条，卡在哪拿写得明明白白。</div></div></div>
+    <div class="step"><div class="cir">2</div><div class="st">
+      <div class="a">去网盘拿今天的卡</div>
+      <div class="b">文件<i>每天更新</i>，一份卡好多人能用，先到先得。</div></div></div>
+    <div class="step"><div class="cir">3</div><div class="st">
+      <div class="a">回来粘贴卡密</div>
+      <div class="b">App 或网页都行，粘进去直接进。</div></div></div>
+  </div>
+
+  <div class="qr">
+    <div class="qbox">小红书主页<br>二维码放这里</div>
+    <div class="qt">
+      <b>今天就能聊上</b>
+      <span>一张卡绑一台设备。<br>用着顺手再考虑长期卡，不买也能天天白嫖。</span>
+    </div>
+  </div>
+
+  <div class="sp"></div>
+  <div class="foot">墨线机 · 自定义角色 · 原生操控 · 触感与吻感<br>免费体验卡，每天更新</div>
 </div>
 </body></html>

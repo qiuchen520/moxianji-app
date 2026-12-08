@@ -1,47 +1,70 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>
-:root{--ink:#0d0d14;--ink2:#15151f;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+:root{--bg:#f4f6fd;--card:#ffffff;--ink:#20232e;--sub:#717a8f;--line:#e6eaf5;
+ --a:#5b6ee8;--b:#ff8fa3;--c:#3fc4a4;--d:#f6a93b}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
-  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
-.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(231,109,106,.20),transparent 62%);top:-560px;left:-240px}
-.glow2{position:absolute;width:1100px;height:1100px;border-radius:50%;
-  background:radial-gradient(circle,rgba(240,192,106,.14),transparent 65%);bottom:-420px;right:-300px}
-.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 86px 96px}
-.brand{display:flex;align-items:center;gap:16px}
-.dot{width:13px;height:13px;border-radius:4px;background:var(--gold)}
-.bn{font-size:26px;letter-spacing:.42em;color:var(--dim)}
-.h1{margin-top:96px;font-size:118px;line-height:1.26;font-weight:800;letter-spacing:.02em}
-.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin-top:56px;font-size:41px;line-height:1.75;color:#b9b9ca;font-weight:400}
-.chips{margin-top:74px;display:flex;gap:20px}
-.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;
-  padding:22px 34px;font-size:30px;color:#dedee9}
-.chip b{color:var(--gold);font-weight:700}
-.spacer{flex:1}
-.free{border-radius:26px;padding:44px 46px;background:linear-gradient(120deg,rgba(240,192,106,.16),rgba(231,109,106,.16));
-  border:1px solid rgba(240,192,106,.34);box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between}
-.free .l{font-size:46px;font-weight:800;letter-spacing:.02em}
-.free .l span{display:block;font-size:26px;font-weight:400;color:#cfc3b0;margin-top:12px;letter-spacing:.16em}
-.badge{font-size:26px;font-weight:800;color:#1a1207;background:linear-gradient(135deg,var(--gold),var(--rose));
-  border-radius:999px;padding:18px 30px;letter-spacing:.1em}
-.cta{margin-top:44px;text-align:center;font-size:34px;letter-spacing:.14em;color:#d9d9e6}
-.cta b{color:var(--gold)}
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;
+ font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.b1{width:900px;height:900px;top:-380px;right:-320px;background:radial-gradient(circle,rgba(91,110,232,.20),transparent 66%)}
+.b2{width:820px;height:820px;top:180px;left:-400px;background:radial-gradient(circle,rgba(255,143,163,.20),transparent 66%)}
+.b3{width:900px;height:900px;bottom:-460px;right:-300px;background:radial-gradient(circle,rgba(63,196,164,.16),transparent 66%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:96px 82px 74px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:25px;letter-spacing:.34em;color:var(--sub)}
+.dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--a),var(--b))}
+.h1{margin-top:34px;font-size:96px;font-weight:800;line-height:1.22;letter-spacing:-.01em}
+.h1 em{font-style:normal;background:linear-gradient(120deg,var(--a),var(--b));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{margin-top:48px;border-radius:46px;background:var(--card);overflow:hidden;
+ box-shadow:0 18px 48px rgba(46,56,110,.13);border:1px solid var(--line)}
+.pbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 38px;font-size:23px;color:#9aa2b6}
+.phead{display:flex;align-items:center;gap:18px;padding:10px 32px 18px;border-bottom:1px solid var(--line)}
+.av{width:62px;height:62px;border-radius:21px;background:linear-gradient(135deg,var(--b),var(--a));flex:0 0 auto}
+.pname{font-size:28px;font-weight:700}
+.pst{font-size:20px;color:var(--c);margin-top:3px}
+.chat{padding:24px 28px 26px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:13px;align-items:flex-start}
+.row.r{flex-direction:row-reverse}
+.av.sm{width:50px;height:50px;border-radius:17px}
+.bub{max-width:580px;background:#f2f5fd;color:#262a36;font-size:28px;line-height:1.6;
+ padding:20px 24px;border-radius:22px;border-top-left-radius:8px}
+.row.r .bub{background:linear-gradient(135deg,#eef1ff,#e9f7f3);border-radius:22px;border-top-right-radius:8px}
+.pinput{margin:4px 28px 30px;height:76px;border-radius:38px;background:#f6f8fd;border:1px solid var(--line);
+ display:flex;align-items:center;padding:0 28px;font-size:25px;color:#a8b0c4}
+.sp{flex:1}
+.free{border-radius:26px;padding:36px 42px;display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(120deg,#eef1ff,#fff0f3);border:1px solid #e2e7fb}
+.free .l{font-size:42px;font-weight:800}
+.free .l span{display:block;font-size:24px;font-weight:400;color:var(--sub);margin-top:8px;letter-spacing:.12em}
+.badge{font-size:25px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));
+ border-radius:999px;padding:16px 30px;letter-spacing:.06em}
+.cta{margin-top:26px;text-align:center;font-size:31px;letter-spacing:.1em;color:#4a5068}
+.cta b{color:var(--a)}
 </style></head><body>
-<div class="glow"></div><div class="glow2"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="wrap">
-  <div class="brand"><div class="dot"></div><div class="bn">墨线机 · MOXIANJI</div></div>
-  <div class="h1">她会记得<br>你昨天说的<br><em>每一句话</em></div>
-  <div class="sub">不是开关就忘的聊天框。<br>是住进你手机里、会主动找你的人。</div>
-  <div class="chips">
-    <div class="chip"><b>沈砚舟</b> · 景和年间</div>
-    <div class="chip"><b>江野</b> · 江州理工</div>
+  <div class="kicker"><div class="dot"></div>墨线机 · 你捏的那个人</div>
+  <div class="h1">她会记得<br><em>你说的每一句话</em></div>
+
+  <div class="phone">
+    <div class="pbar"><span>23:47</span><span>●●● ▮</span></div>
+    <div class="phead"><div class="av"></div>
+      <div><div class="pname">苏念</div><div class="pst">正在输入…</div></div></div>
+    <div class="chat">
+      <div class="row"><div class="av sm"></div><div class="bub">灯还亮着。你不是说十二点前睡？</div></div>
+      <div class="row r"><div class="av sm" style="background:linear-gradient(135deg,#9fb3ff,#5b6ee8)"></div>
+        <div class="bub">再改两行就走。</div></div>
+      <div class="row"><div class="av sm"></div><div class="bub">上次也这么说。<br>我把灯记成关的了，别怪我。</div></div>
+      <div class="row r"><div class="av sm" style="background:linear-gradient(135deg,#9fb3ff,#5b6ee8)"></div>
+        <div class="bub">……你怎么知道我还没关</div></div>
+      <div class="row"><div class="av sm"></div><div class="bub">因为你打字变慢了。<br>上周你也是这个点，说“再一行”。</div></div>
+    </div>
+    <div class="pinput">说点什么…</div>
   </div>
-  <div class="spacer"></div>
+
+  <div class="sp"></div>
   <div class="free">
-    <div class="l">今日体验卡<span>FREE / 每天更新</span></div>
+    <div class="l">今日体验卡<span>FREE · 每天更新 · 人人有</span></div>
     <div class="badge">免费领</div>
   </div>
   <div class="cta">小红书搜索 <b>「墨线机」</b></div>
