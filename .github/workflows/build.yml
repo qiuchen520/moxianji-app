@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: 拉代码
         uses: actions/checkout@v4
@@ -50,6 +52,7 @@ jobs:
       - name: 还原网页
         run: |
           set -e
+          cat sp00 sp01 sp02 sp03 sp04 sp05 sp06 sp07 > site.tgz
           mkdir -p app/src/main/assets
           tar -xzf site.tgz -C app/src/main/assets
           echo "文件数: $(find app/src/main/assets -type f | wc -l)"
@@ -79,11 +82,31 @@ jobs:
       - name: 编译
         run: gradle assembleRelease --no-daemon --stacktrace --info
 
-      - name: 上传 APK
-        if: always()
-        uses: actions/upload-artifact@v4
+
+      - name: 提交 APK 到仓库
+        if: success()
+        run: |
+          set -e
+          VER=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
+          SRC=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          echo "产物: $SRC  版本: $VER"
+          cp "$SRC" "moxianji-$VER.apk"
+          git config user.name "moxianji-bot"
+          git config user.email "action@users.noreply.github.com"
+          git add "moxianji-$VER.apk"
+          git commit -m "apk: moxianji-$VER.apk [skip ci]" || echo "无变化"
+          git push origin HEAD:main
+
+      - name: 自动发布到 Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: moxianji-apk
-          path: app/build/outputs/apk/release/*.apk
-          retention-days: 30
-          if-no-files-found: warn
+          tag_name: build-${{ github.run_number }}
+          name: 墨线机 构建 ${{ github.run_number }}
+          body: |
+            自动构建 #${{ github.run_number }}
+            提交 ${{ github.sha }}
+            编译时间 ${{ github.event.head_commit.timestamp }}
+          files: app/build/outputs/apk/release/*.apk
+          token: ${{ secrets.GITHUB_TOKEN }}
+          draft: false
+          prerelease: false
