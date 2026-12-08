@@ -30,9 +30,12 @@ jobs:
           for f in posters/p*.html; do
             n=$(basename "$f" .html)
             echo "→ $n"
-            "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            timeout 60 "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+              --no-first-run --no-default-browser-check --hide-scrollbars \
+              --virtual-time-budget=6000 --run-all-compositor-stages-before-draw \
               --force-device-scale-factor=1 --window-size=1080,1920 \
-              --screenshot="posters/out/$n.png" "file://$PWD/$f"
+              --screenshot="posters/out/$n.png" "file://$PWD/$f" </dev/null || echo "  $n 超时"
+            ls -la "posters/out/$n.png" 2>/dev/null || true
           done
           ls -la posters/out
 
