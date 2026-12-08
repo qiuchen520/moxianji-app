@@ -29,14 +29,14 @@ jobs:
           echo "chrome=$CHROME"
           for f in posters/p*.html; do
             n=$(basename "$f" .html)
-            echo "→ $n"
-            timeout 60 "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+            rm -f "posters/out/$n.png"
+            timeout -k 5 45 "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
               --no-first-run --no-default-browser-check --hide-scrollbars \
-              --virtual-time-budget=6000 --run-all-compositor-stages-before-draw \
               --force-device-scale-factor=1 --window-size=1080,1920 \
-              --screenshot="posters/out/$n.png" "file://$PWD/$f" </dev/null || echo "  $n 超时"
-            ls -la "posters/out/$n.png" 2>/dev/null || true
+              --screenshot="posters/out/$n.png" "file://$PWD/$f" </dev/null >/dev/null 2>&1 || true
+            if [ -f "posters/out/$n.png" ]; then echo "$n OK"; else echo "$n 失败"; fi
           done
+          ls -la posters/out
           ls -la posters/out
 
       - name: 提交图片
