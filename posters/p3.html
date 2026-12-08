@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
+  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
+.g{position:absolute;width:1300px;height:1300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,192,106,.16),transparent 64%);top:-520px;right:-420px}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 96px}
+.kicker{font-size:26px;letter-spacing:.42em;color:var(--dim)}
+.h1{margin-top:34px;font-size:100px;font-weight:800;line-height:1.2}
+.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:36px;font-size:36px;color:#a9a9bd;line-height:1.7}
+.grid{margin-top:76px;display:flex;flex-direction:column;gap:24px;flex:1}
+.item{display:flex;align-items:center;gap:30px;border:1px solid var(--line);border-radius:22px;
+  padding:36px 38px;background:rgba(255,255,255,.028);box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.no{width:74px;height:74px;border-radius:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:800;color:#1a1207;background:linear-gradient(135deg,var(--gold),var(--rose))}
+.tx{flex:1}
+.tx b{display:block;font-size:38px;font-weight:700;letter-spacing:.01em}
+.tx span{display:block;margin-top:10px;font-size:27px;color:#9c9cb0;line-height:1.6}
+.foot{margin-top:44px;border-top:1px solid var(--line);padding-top:44px;
+  display:flex;align-items:center;justify-content:space-between}
+.foot .t{font-size:34px;color:#d5d5e2}
+.foot .t b{color:var(--gold)}
+.foot .r{font-size:25px;color:var(--dim);letter-spacing:.12em}
+</style></head><body>
+<div class="g"></div>
+<div class="wrap">
+  <div class="kicker">不是网页套壳</div>
+  <div class="h1">她真的<br><em>在你手机里</em></div>
+  <div class="lead">安卓原生能力全部接进来了。<br>关掉屏幕，她也还在。</div>
+
+  <div class="grid">
+    <div class="item"><div class="no">01</div><div class="tx">
+      <b>主动发消息</b><span>不是等你开口。到点了，通知栏真的会亮。</span></div></div>
+    <div class="item"><div class="no">02</div><div class="tx">
+      <b>后台常驻</b><span>切到别的应用再回来，对话还在原处，不会重开。</span></div></div>
+    <div class="item"><div class="no">03</div><div class="tx">
+      <b>说得出声</b><span>语音回复 + 按情绪变化的震动。摸头是轻的，别的不一定。</span></div></div>
+    <div class="item"><div class="no">04</div><div class="tx">
+      <b>听得到你在哪</b><span>环境声在本机识别，雨声、地铁、你的笑声。音频不上传。</span></div></div>
+    <div class="item"><div class="no">05</div><div class="tx">
+      <b>尝得到你吃的</b><span>拍一张，本机识别菜品，她大概知道你今天酸甜苦辣。</span></div></div>
+  </div>
+
+  <div class="foot">
+    <div class="t">每天<b>免费</b>拿一张体验卡</div>
+    <div class="r">小红书搜「墨线机」</div>
+  </div>
+</div>
+</body></html>

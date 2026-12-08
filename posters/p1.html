@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#0d0d14;--ink2:#15151f;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
+  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
+.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(231,109,106,.20),transparent 62%);top:-560px;left:-240px}
+.glow2{position:absolute;width:1100px;height:1100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,192,106,.14),transparent 65%);bottom:-420px;right:-300px}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 86px 96px}
+.brand{display:flex;align-items:center;gap:16px}
+.dot{width:13px;height:13px;border-radius:4px;background:var(--gold)}
+.bn{font-size:26px;letter-spacing:.42em;color:var(--dim)}
+.h1{margin-top:96px;font-size:118px;line-height:1.26;font-weight:800;letter-spacing:.02em}
+.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:56px;font-size:41px;line-height:1.75;color:#b9b9ca;font-weight:400}
+.chips{margin-top:74px;display:flex;gap:20px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;
+  padding:22px 34px;font-size:30px;color:#dedee9}
+.chip b{color:var(--gold);font-weight:700}
+.spacer{flex:1}
+.free{border-radius:26px;padding:44px 46px;background:linear-gradient(120deg,rgba(240,192,106,.16),rgba(231,109,106,.16));
+  border:1px solid rgba(240,192,106,.34);box-shadow:0 4px 12px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between}
+.free .l{font-size:46px;font-weight:800;letter-spacing:.02em}
+.free .l span{display:block;font-size:26px;font-weight:400;color:#cfc3b0;margin-top:12px;letter-spacing:.16em}
+.badge{font-size:26px;font-weight:800;color:#1a1207;background:linear-gradient(135deg,var(--gold),var(--rose));
+  border-radius:999px;padding:18px 30px;letter-spacing:.1em}
+.cta{margin-top:44px;text-align:center;font-size:34px;letter-spacing:.14em;color:#d9d9e6}
+.cta b{color:var(--gold)}
+</style></head><body>
+<div class="glow"></div><div class="glow2"></div>
+<div class="wrap">
+  <div class="brand"><div class="dot"></div><div class="bn">墨线机 · MOXIANJI</div></div>
+  <div class="h1">她会记得<br>你昨天说的<br><em>每一句话</em></div>
+  <div class="sub">不是开关就忘的聊天框。<br>是住进你手机里、会主动找你的人。</div>
+  <div class="chips">
+    <div class="chip"><b>沈砚舟</b> · 景和年间</div>
+    <div class="chip"><b>江野</b> · 江州理工</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="free">
+    <div class="l">今日体验卡<span>FREE / 每天更新</span></div>
+    <div class="badge">免费领</div>
+  </div>
+  <div class="cta">小红书搜索 <b>「墨线机」</b></div>
+</div>
+</body></html>

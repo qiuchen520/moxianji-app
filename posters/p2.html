@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
+  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
+.bg1{position:absolute;top:0;left:0;width:540px;height:1920px;
+  background:linear-gradient(180deg,rgba(240,192,106,.12),transparent 70%)}
+.bg2{position:absolute;top:0;right:0;width:540px;height:1920px;
+  background:linear-gradient(180deg,rgba(110,140,255,.12),transparent 70%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 90px}
+.kicker{font-size:26px;letter-spacing:.42em;color:var(--dim)}
+.h1{margin-top:34px;font-size:96px;font-weight:800;line-height:1.22}
+.h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--rose));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cards{margin-top:86px;display:flex;gap:32px;flex:1}
+.card{flex:1;border-radius:28px;border:1px solid var(--line);padding:46px 38px;
+  background:rgba(255,255,255,.028);display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.card .era{font-size:25px;letter-spacing:.3em;color:var(--dim)}
+.card .nm{margin-top:20px;font-size:74px;font-weight:800;letter-spacing:.04em}
+.card .id{margin-top:8px;font-size:27px;color:#a9a9bd}
+.card .ln{margin-top:34px;height:1px;background:var(--line)}
+.card ul{margin-top:30px;list-style:none;display:flex;flex-direction:column;gap:22px}
+.card li{font-size:29px;line-height:1.6;color:#c8c8d8;padding-left:26px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:3px;background:var(--gold)}
+.card.b li::before{background:#7f9bff}
+.quote{margin-top:34px;font-size:27px;line-height:1.75;color:#8f8fa4;font-style:italic}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:40px;
+  display:flex;align-items:center;justify-content:space-between}
+.foot .t{font-size:34px;color:#d5d5e2}
+.foot .t b{color:var(--gold)}
+.foot .r{font-size:26px;color:var(--dim);letter-spacing:.14em}
+</style></head><body>
+<div class="bg1"></div><div class="bg2"></div>
+<div class="wrap">
+  <div class="kicker">两个世界 · 一本世界书切换</div>
+  <div class="h1">今晚你想<br><em>去哪个时代</em></div>
+
+  <div class="cards">
+    <div class="card a">
+      <div class="era">景和年间</div>
+      <div class="nm">沈砚舟</div>
+      <div class="id">二十四岁 · 苏州沈氏次子</div>
+      <div class="ln"></div>
+      <ul>
+        <li>庆云书院学子，剑名听澜</li>
+        <li>左肺有旧伤，阴天会咳</li>
+        <li>话少，但记得你怕冷</li>
+      </ul>
+      <div class="quote">“灯别熄，我还没写完。”</div>
+    </div>
+    <div class="card b">
+      <div class="era">江州理工</div>
+      <div class="nm">江野</div>
+      <div class="id">二十一岁 · 计算机大三</div>
+      <div class="ln"></div>
+      <ul>
+        <li>知行苑六栋 407，床帘常年拉着</li>
+        <li>白天断电，凌晨两点才是主场</li>
+        <li>会在你睡着后发一句“在吗”</li>
+      </ul>
+      <div class="quote">“食堂三楼，我给你带了粥。”</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="t">换一本世界书，她<b>连口音都跟着换</b></div>
+    <div class="r">免费领今日卡</div>
+  </div>
+</div>
+</body></html>

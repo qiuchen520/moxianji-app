@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--ink:#0d0d14;--gold:#f0c06a;--rose:#e76d6a;--txt:#eef0f6;--dim:#8b8ba0;--line:#262636}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--ink);color:var(--txt);
+  font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;overflow:hidden;position:relative}
+.g1{position:absolute;width:1200px;height:1200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(231,109,106,.18),transparent 64%);bottom:-460px;left:-380px}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:130px 80px 96px}
+.kicker{font-size:26px;letter-spacing:.42em;color:var(--dim)}
+.pricetag{margin-top:60px;display:flex;align-items:flex-end;gap:26px}
+.num{font-size:230px;font-weight:800;line-height:.9;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit{padding-bottom:34px}
+.unit b{display:block;font-size:46px;font-weight:800}
+.unit span{display:block;font-size:26px;color:var(--dim);margin-top:10px;letter-spacing:.1em}
+.rule{margin-top:56px;height:1px;background:var(--line)}
+.steps{margin-top:64px;display:flex;flex-direction:column;gap:44px;flex:1}
+.step{display:flex;gap:34px;align-items:flex-start}
+.cir{width:92px;height:92px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  font-size:38px;font-weight:800;border:2px solid rgba(240,192,106,.5);color:var(--gold)}
+.st .a{font-size:44px;font-weight:700}
+.st .b{margin-top:12px;font-size:29px;color:#9c9cb0;line-height:1.65}
+.st .b i{font-style:normal;color:var(--gold)}
+.box{border-radius:24px;padding:38px 40px;border:1px solid rgba(240,192,106,.3);
+  background:linear-gradient(120deg,rgba(240,192,106,.13),rgba(231,109,106,.13))}
+.box .k{font-size:40px;font-weight:800}
+.box .v{margin-top:12px;font-size:27px;color:#c9c0b2;line-height:1.7}
+</style></head><body>
+<div class="g1"></div>
+<div class="wrap">
+  <div class="kicker">怎么拿 · 三步</div>
+
+  <div class="pricetag">
+    <div class="num">0</div>
+    <div class="unit"><b>元</b><span>每天一张，人人有</span></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="steps">
+    <div class="step"><div class="cir">1</div><div class="st">
+      <div class="a">小红书搜「墨线机」</div>
+      <div class="b">看置顶那条，卡在哪拿写得明明白白。</div></div></div>
+    <div class="step"><div class="cir">2</div><div class="st">
+      <div class="a">去网盘拿今天的卡</div>
+      <div class="b">文件<i>每天更新</i>，一份卡好多人能用，<i>先到先得</i>。</div></div></div>
+    <div class="step"><div class="cir">3</div><div class="st">
+      <div class="a">回来粘贴卡密</div>
+      <div class="b">打开 App 或网页，粘进去，直接进。</div></div></div>
+  </div>
+
+  <div class="box">
+    <div class="k">当天有效，明天再来拿</div>
+    <div class="v">用着顺手，再考虑买长期卡。不买也能一直白嫖到今天为止。</div>
+  </div>
+</div>
+</body></html>
