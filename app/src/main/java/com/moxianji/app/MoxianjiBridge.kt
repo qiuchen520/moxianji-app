@@ -342,6 +342,19 @@ class MoxianjiBridge(private val act: MainActivity) {
         }
     }
 
+    /* ---------- 打开外部链接 ---------- */
+
+    @JavascriptInterface
+    fun openUrl(url: String) {
+        try {
+            val i = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            ctx.startActivity(i)
+        } catch (e: Exception) {
+            showToast("打不开链接，请手动复制")
+        }
+    }
+
     /* ---------- 无障碍 ---------- */
 
     private val agent: AgentAccessibilityService? get() = AgentAccessibilityService.instance
