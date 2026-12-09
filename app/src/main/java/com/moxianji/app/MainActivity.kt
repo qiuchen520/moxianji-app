@@ -136,7 +136,12 @@ class MainActivity : AppCompatActivity() {
         } else super.onActivityResult(requestCode, resultCode, data)
     }
 
-    override fun onPause() { super.onPause(); webView.onPause() }
+    override fun onPause() {
+        // 退到后台先落盘一次，避免异步写入被系统杀掉导致丢数据
+        try { webView.evaluateJavascript("try{if(typeof save==='function')save()}", null) } catch (e: Exception) { }
+        webView.onPause()
+        super.onPause()
+    }
     override fun onResume() { super.onResume(); webView.onResume() }
     override fun onDestroy() { webView.destroy(); super.onDestroy() }
 
